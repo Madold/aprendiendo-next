@@ -1,41 +1,71 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
-import { useRef } from "react";
+import { PostsList } from "@/components/blog/PostsList";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Suspense } from "react";
 
-interface Post {
-  id: number;
-  title: string;
-  body: string;
-}
+export const metadata: Metadata = {
+  title: "Blog bacanito",
+  description: "Blog de mi sitio",
+  openGraph: {
+    title: "Blog",
+    description: "Blog de mi sitio",
+    images: [
+      {
+        url: "https://static.vecteezy.com/system/resources/thumbnails/003/623/626/small_2x/sunset-lake-landscape-illustration-free-vector.jpg",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/blog",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog",
+    description: "Blog de mi sitio",
+    images: [
+      {
+        url: "https://static.vecteezy.com/system/resources/thumbnails/003/623/626/small_2x/sunset-lake-landscape-illustration-free-vector.jpg",
+      },
+    ],
+  },
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.ico",
+  },
+  keywords: ["blog", "next.js", "react"],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+  },
+  generator: "Next.js",
+  applicationName: "Blog",
+};
 
 export default function Blog() {
-  const getPosts = async ({ signal }: { signal: AbortSignal }): Promise<Post[]> => {
-    const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
-      signal,
-    });
-    const data = await response.json();
-    return data;
-  };
-
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["posts"],
-    queryFn: getPosts,
-  });
-
-  if (isLoading) return <div>Loading...</div>;
-
-  if (error) return <div>Error: {error.message}</div>;
-
   return (
     <div className="container mx-auto">
       <h1 className="text-2xl font-bold text-center mb-4">Blog</h1>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(310px,1fr))] gap-4">
-        {data?.map((post) => (
-          <li className="bg-amber-300 p-4 rounded-md" key={post.id}>
-            {post.title}
-          </li>
-        ))}
-      </ul>
+      <Image
+        src="/next.svg"
+        alt="Blog"
+        width={100}
+        height={100}
+        className="mx-auto mb-5"
+      />
+      <Image
+        src="https://static.vecteezy.com/system/resources/thumbnails/003/623/626/small_2x/sunset-lake-landscape-illustration-free-vector.jpg"
+        alt="Other blog images"
+        width={100}
+        height={100}
+      />
+      <Suspense fallback={<div>Loading...</div>}>
+        <PostsList />
+      </Suspense>
     </div>
   );
 }
