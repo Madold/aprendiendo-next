@@ -1,13 +1,10 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { HashLoader } from "react-spinners";
 
-export default function Home() {
+export default function Index() {
   return (
-    <div>
-      <Link href="/blog">
-        <Button>Ir al blog</Button>
-      </Link>
+    <div className="flex h-screen w-screen items-center justify-center">
+      <HashLoader color="#3b82f6" size={50} />
     </div>
   );
 }
